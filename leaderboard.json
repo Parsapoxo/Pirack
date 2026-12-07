@@ -73,5 +73,12 @@
     "avatar": null,
     "prize": 10000,
     "password": "dashi1234"
+  },
+  {
+    "player": "Benjamin",
+    "score": 0,
+    "avatar": null,
+    "prize": 10000,
+    "password": "benjamin1234"
   }
 ]
