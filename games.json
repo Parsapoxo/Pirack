@@ -794,5 +794,37 @@
       "https://dl2.pirategames.ir/dl2/Online/Borderlands.4.Build.22102026/Borderlands.4.Build.22102026.PirateGames.ir.part60.rar",
       "https://dl2.pirategames.ir/dl2/Online/Borderlands.4.Build.22102026/Borderlands.4.Build.22102026.PirateGames.ir.part61.rar"
     ]
+  },
+  {
+    "name": "Sackboy A Big Adventure",
+    "poster": null,
+    "steam": "https://store.steampowered.com/app/1599660/",
+    "dl": "https://www.pirategames.ir/online/sackboy-a-big-adventure-online/",
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Co-op"
+    ],
+    "players": "1–4 Online & Local Co-op",
+    "size": "41.7 GB",
+    "appid": 1599660,
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part01.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part02.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part03.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part04.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part05.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part06.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part07.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part08.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part09.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part10.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part11.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part12.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part13.rar",
+      "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part14.rar"
+    ],
+    "isNew": true,
+    "newAt": 1796650779907
   }
 ]
