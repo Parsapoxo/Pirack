@@ -291,10 +291,17 @@
       <input type="text" id="branch" value="main">
     </div>
   </div>
-  <div class="row">
+  <div class="row" id="tokenRow">
     <div style="flex:2;">
       <label>Personal Access Token (fine-grained, Contents: Read & Write)</label>
-      <input type="password" id="token" placeholder="ghp_...">
+      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
+    </div>
+  </div>
+  <div class="row">
+    <div style="flex:2;">
+      <label id="passLabel">Passphrase (min. 10 characters)</label>
+      <input type="password" id="passphrase" autocomplete="off">
+      <p id="vaultHint" style="font-size:12px; color:var(--muted); margin-top:6px;"></p>
     </div>
   </div>
   <button class="btn" id="connectBtn">Connect &amp; Load</button>
@@ -422,20 +429,73 @@ function setStatus(el, msg, cls){
   el.className = 'status' + (cls ? ' ' + cls : '');
 }
 
-// --- token persistence (local only) ---
-const savedToken = localStorage.getItem('pirack_admin_token');
+// --- token vault: the token is never stored in plain text ---
+// It is encrypted in the browser (AES-GCM, key from your passphrase via PBKDF2) and kept
+// decrypted only in memory (sessionToken) for as long as this tab is open.
+const VAULT_KEY = 'pirack_admin_vault';
+const VAULT_ITER = 600000;
+let sessionToken = '';
+const b64e = u8 => btoa(String.fromCharCode(...u8));
+const b64d = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+async function vaultKey(pass, salt, iter){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:iter, hash:'SHA-256'}, base,
+    {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function vaultSeal(token, pass){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await vaultKey(pass, salt, VAULT_ITER);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(token)));
+  return JSON.stringify({v:1, iter:VAULT_ITER, salt:b64e(salt), iv:b64e(iv), ct:b64e(ct)});
+}
+async function vaultOpen(raw, pass){
+  const v = JSON.parse(raw);
+  try{
+    const key = await vaultKey(pass, b64d(v.salt), v.iter);
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(v.iv)}, key, b64d(v.ct));
+    return new TextDecoder().decode(pt);
+  }catch(e){ throw new Error('Wrong passphrase.'); }
+}
+function readVault(){
+  const raw = localStorage.getItem(VAULT_KEY);
+  if(!raw) return null;
+  try{ const v = JSON.parse(raw); return (v && v.ct) ? raw : null; }catch(e){ return null; }
+}
+function updateVaultUI(){
+  const locked = !!readVault();
+  $('tokenRow').classList.toggle('hidden', locked);
+  $('passLabel').textContent = locked ? 'Passphrase (unlocks your saved token)' : 'Choose a passphrase (min. 10 characters)';
+  $('connectBtn').textContent = locked ? 'Unlock & Load' : 'Connect & Load';
+  $('vaultHint').textContent = locked
+    ? 'Your token is saved encrypted on this device. Use "Forget saved token" to replace it.'
+    : 'The token is encrypted with this passphrase before it is saved here. You will type the passphrase each time you open the admin.';
+}
+
 const savedOwner = localStorage.getItem('pirack_admin_owner');
 const savedRepo = localStorage.getItem('pirack_admin_repo');
 const savedBranch = localStorage.getItem('pirack_admin_branch');
-if(savedToken) $('token').value = savedToken;
 if(savedOwner) $('owner').value = savedOwner;
 if(savedRepo) $('repo').value = savedRepo;
 if(savedBranch) $('branch').value = savedBranch;
 
+// Migration: an older version stored the token unprotected. Offer to lock it; the plain copy
+// is removed only after it has been encrypted successfully (see the connect handler).
+const legacyToken = localStorage.getItem('pirack_admin_token');
+if(legacyToken && !readVault()){
+  $('token').value = legacyToken;
+  setStatus(authStatus, 'Your saved token is stored unprotected. Choose a passphrase and press Connect to lock it.', 'busy');
+}
+updateVaultUI();
+
 $('forgetBtn').addEventListener('click', () => {
+  localStorage.removeItem(VAULT_KEY);
   localStorage.removeItem('pirack_admin_token');
+  sessionToken = '';
   $('token').value = '';
-  setStatus(authStatus, 'Token forgotten.', 'ok');
+  $('passphrase').value = '';
+  updateVaultUI();
+  setStatus(authStatus, 'Saved token removed from this browser.', 'ok');
 });
 
 // --- GitHub API helpers ---
@@ -444,12 +504,12 @@ function api(){
     owner: $('owner').value.trim(),
     repo: $('repo').value.trim(),
     branch: $('branch').value.trim() || 'main',
-    token: $('token').value.trim(),
+    token: sessionToken,
   };
 }
 function ghHeaders(){
   return {
-    'Authorization': `Bearer ${api().token}`,
+    'Authorization': `Bearer ${sessionToken}`,
     'Accept': 'application/vnd.github+json',
   };
 }
@@ -545,12 +605,38 @@ function decodeB64Json(content){
 }
 
 $('connectBtn').addEventListener('click', async () => {
-  const {owner, repo, branch, token} = api();
-  if(!owner || !repo || !token){
-    setStatus(authStatus, 'Fill in owner, repo, and token.', 'err');
+  const {owner, repo, branch} = api();
+  const pass = $('passphrase').value;
+  const vaultRaw = readVault();
+  if(!owner || !repo){
+    setStatus(authStatus, 'Fill in owner and repo.', 'err');
     return;
   }
-  localStorage.setItem('pirack_admin_token', token);
+  if(!window.crypto || !crypto.subtle){
+    setStatus(authStatus, 'This browser cannot encrypt here (needs HTTPS). Open the admin from the https:// address.', 'err');
+    return;
+  }
+  try{
+    if(vaultRaw){
+      if(!pass){ setStatus(authStatus, 'Enter your passphrase.', 'err'); return; }
+      setStatus(authStatus, 'Unlocking…', 'busy');
+      sessionToken = await vaultOpen(vaultRaw, pass);
+    }else{
+      const typed = $('token').value.trim();
+      if(!typed){ setStatus(authStatus, 'Paste your GitHub token.', 'err'); return; }
+      if(pass.length < 10){ setStatus(authStatus, 'Passphrase must be at least 10 characters.', 'err'); return; }
+      setStatus(authStatus, 'Encrypting token…', 'busy');
+      localStorage.setItem(VAULT_KEY, await vaultSeal(typed, pass));
+      localStorage.removeItem('pirack_admin_token'); // remove the old unprotected copy
+      sessionToken = typed;
+    }
+  }catch(err){
+    setStatus(authStatus, err.message, 'err');
+    return;
+  }
+  $('token').value = '';
+  $('passphrase').value = '';
+  updateVaultUI();
   localStorage.setItem('pirack_admin_owner', owner);
   localStorage.setItem('pirack_admin_repo', repo);
   localStorage.setItem('pirack_admin_branch', branch);

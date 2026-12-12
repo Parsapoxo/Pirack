@@ -19,6 +19,20 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [5.1.0] - 2026-12-12
+
+### Security
+- The admin panel no longer stores the GitHub token in plain text. The token is now encrypted in
+  the browser (AES-GCM, key derived from an admin passphrase with PBKDF2-SHA256, 600,000
+  iterations) and only kept decrypted in memory while the admin tab is open.
+- First visit: paste the token and choose a passphrase (at least 10 characters). Next visits: type
+  the passphrase to unlock. "Forget saved token" removes the encrypted copy.
+- An older unprotected token is migrated automatically: it is encrypted when you press Connect, and
+  the plain copy is deleted only after that succeeds.
+
+### Changed
+- Owner, repository and branch are still remembered in plain text (they are not secret).
+
 ## [5.0.5] - 2026-11-14
 
 ### Removed
