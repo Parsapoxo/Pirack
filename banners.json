@@ -286,7 +286,7 @@
       "id": "bn-1792408166168",
       "name": "In Sync",
       "categoryId": "cat-1787418282082",
-      "color": null,
+      "color": "epic",
       "price": 1100,
       "file": "banners/new-banner-33.webm"
     },
@@ -305,6 +305,126 @@
       "color": "legendary",
       "price": 1300,
       "file": "banners/new-banner-35.webm"
+    },
+    {
+      "id": "bn-1797057967016",
+      "name": "Butchers Shack",
+      "categoryId": "cat-1787418282082",
+      "color": "epic",
+      "price": 800,
+      "file": "banners/aping-out-36.webp"
+    },
+    {
+      "id": "bn-1797058132114",
+      "name": "Carnage Awaits",
+      "categoryId": "cat-1787418282082",
+      "color": "champion",
+      "price": 1500,
+      "file": "banners/new-banner-37.webp"
+    },
+    {
+      "id": "bn-1797058167092",
+      "name": "Discipline And Action",
+      "categoryId": "cat-1787418282082",
+      "color": "legendary",
+      "price": 1300,
+      "file": "banners/new-banner-38.webp"
+    },
+    {
+      "id": "bn-1797058201670",
+      "name": "Elimination Game",
+      "categoryId": "cat-1787418282082",
+      "color": "legendary",
+      "price": 1000,
+      "file": "banners/new-banner-39.webp"
+    },
+    {
+      "id": "bn-1797058233402",
+      "name": "Feelin Thrilled",
+      "categoryId": "cat-1787418282082",
+      "color": "epic",
+      "price": 1100,
+      "file": "banners/new-banner-40.webp"
+    },
+    {
+      "id": "bn-1797058268994",
+      "name": "Fire Away",
+      "categoryId": "cat-1787418282082",
+      "color": "epic",
+      "price": 1100,
+      "file": "banners/new-banner-41.webp"
+    },
+    {
+      "id": "bn-1797058293776",
+      "name": "Fluid Dynamics",
+      "categoryId": "cat-1787418282082",
+      "color": "legendary",
+      "price": 1300,
+      "file": "banners/new-banner-42.webp"
+    },
+    {
+      "id": "bn-1797058318966",
+      "name": "Ghastly Blade",
+      "categoryId": "cat-1787418282082",
+      "color": "legendary",
+      "price": 1300,
+      "file": "banners/new-banner-43.webp"
+    },
+    {
+      "id": "bn-1797058347492",
+      "name": "Los Angeles Thieves",
+      "categoryId": "cat-1787418282082",
+      "color": "champion",
+      "price": 1500,
+      "file": "banners/new-banner-44.webp"
+    },
+    {
+      "id": "bn-1797058397096",
+      "name": "MinnesotaRokkr",
+      "categoryId": "cat-1787418282082",
+      "color": "champion",
+      "price": 1500,
+      "file": "banners/new-banner-45.webp"
+    },
+    {
+      "id": "bn-1797058429276",
+      "name": "Out With Style",
+      "categoryId": "cat-1787418282082",
+      "color": "rare",
+      "price": 600,
+      "file": "banners/new-banner-46.png"
+    },
+    {
+      "id": "bn-1797058454543",
+      "name": "Print To Life",
+      "categoryId": "cat-1787418282082",
+      "color": "common",
+      "price": 700,
+      "file": "banners/new-banner-47.webp"
+    },
+    {
+      "id": "bn-1797058525643",
+      "name": "There Will Be Trouble",
+      "categoryId": "cat-1787418282082",
+      "color": "legendary",
+      "price": 1300,
+      "file": "banners/new-banner-48.webp"
+    },
+    {
+      "id": "bn-1797058557580",
+      "name": "WantedDead",
+      "categoryId": "cat-1787418282082",
+      "color": "epic",
+      "price": 800,
+      "file": "banners/new-banner-49.png"
+    },
+    {
+      "id": "bn-1797058576151",
+      "name": "Warzone Tactician Master",
+      "categoryId": "cat-1787418282082",
+      "color": "epic",
+      "price": 1100,
+      "file": "banners/new-banner-50.gif"
     }
   ]
 }
