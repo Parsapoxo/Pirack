@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [5.2.1] - 2026-12-12
+
+### Added
+- Admin panel: the main "add" button of each section (new game, app, wallpaper, announcement, banner or avatar category, player) now lives in the top bar and stays visible while scrolling.
+- Admin panel: after adding something, the page scrolls to the new item and highlights it.
+
+### Changed
+- Admin panel: in Banners and Avatars, each category's header (with its "+ Add banner" / "+ Add avatar" button) stays pinned while you scroll through that category.
+
 ## [5.2.0] - 2026-12-12
 
 ### Added

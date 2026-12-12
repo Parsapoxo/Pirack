@@ -57,6 +57,10 @@
   }
   .topbar h1{ font-size:17px; font-weight:700; letter-spacing:-.01em; margin-right:auto; }
   .menu-btn{ display:none; background:var(--surface-2); border:1px solid var(--line); color:var(--text); border-radius:8px; width:36px; height:36px; cursor:pointer; font-size:16px; }
+  .top-actions{ display:flex; gap:8px; }
+  .bn-category-head{ position:sticky; top:61px; z-index:5; background:var(--surface); padding:10px 0; margin-top:-10px; border-bottom:1px solid var(--line-soft); }
+  @keyframes flash{ from{ box-shadow:0 0 0 2px var(--gold); } }
+  .entry.just-added, .bn-category.just-added{ animation:flash 1.6s ease-out; }
   .search{ width:240px; max-width:40vw; }
   .content{ padding:24px 28px 110px; max-width:1180px; width:100%; margin:0 auto; }
 
@@ -315,6 +319,7 @@
   <header class="topbar">
     <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
     <h1 id="pageTitle">Pirack Admin</h1>
+    <div class="top-actions" id="topActions"></div>
     <input type="search" class="search hidden" id="searchBox" placeholder="Filter this list…" aria-label="Filter entries">
   </header>
   <div class="content">
@@ -783,6 +788,7 @@ function switchTab(tab){
   $('searchBox').value = '';
   filterEntries('');
   $('sidebar').classList.remove('open');
+  renderTopActions(tab);
   if(tab==='overview') renderOverview();
   window.scrollTo(0,0);
 }
@@ -791,6 +797,42 @@ document.querySelectorAll('.tabs button[data-tab]').forEach(b => {
   if(t !== 'requests') b.addEventListener('click', () => switchTab(t));
 });
 $('tabRequestsAdmin').addEventListener('click', () => { switchTab('requests'); loadAvatarRequests(); });
+
+// primary action of each section, always reachable in the top bar
+const TOP_ACTIONS = {
+  games:[['+ Add game','addGameBtn']], apps:[['+ Add app','addAppBtn']],
+  wallpapers:[['+ Add wallpaper','addWpBtn']], announcement:[['+ New announcement','addAnnBtn']],
+  banners:[['+ New category','addBnCategoryBtn']], avatars:[['+ New category','addAvCategoryBtn']],
+  leaderboard:[['↻ Balances','refreshBalBtn'],['+ Add player','addLbBtn']],
+  requests:[['↻ Refresh','refreshRequestsBtn']],
+};
+function renderTopActions(tab){
+  const box = $('topActions'); box.innerHTML = '';
+  (TOP_ACTIONS[tab] || []).forEach(([label,id], i, arr) => {
+    const b = document.createElement('button');
+    b.className = 'btn small' + (i === arr.length-1 ? '' : ' secondary');
+    b.textContent = label;
+    b.addEventListener('click', () => $(id).click());
+    box.appendChild(b);
+  });
+}
+// after any "add" button, jump to the new item and flash it
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const isAdd = /^add.*Btn$/.test(btn.id) || /^add\w+ToCategory/.test(btn.getAttribute('onclick') || '');
+  if(!isAdd) return;
+  const panel = btn.closest('.panel'); if(!panel) return;
+  const sel = '.entry, .bn-category';
+  const before = new Set(panel.querySelectorAll(sel));
+  setTimeout(() => {
+    const fresh = [...panel.querySelectorAll(sel)].filter(x => !before.has(x));
+    const el = fresh[fresh.length-1]; if(!el) return;
+    el.scrollIntoView({block:'center', behavior:'smooth'});
+    el.classList.add('just-added');
+    const inp = el.querySelector('input[type=text],textarea'); if(inp) inp.focus({preventScroll:true});
+  }, 60);
+});
 
 // filter entries in the visible panel
 function filterEntries(q){
