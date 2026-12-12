@@ -3,6 +3,10 @@
     {
       "id": "avcat-1787830510570",
       "name": "Overwatch Halloween"
+    },
+    {
+      "id": "avcat-1797092670843",
+      "name": "Cute Overwatch"
     }
   ],
   "items": [
@@ -77,6 +81,86 @@
       "color": "rare",
       "price": 500,
       "file": "avatars-shop/new-avatar-8.png"
+    },
+    {
+      "id": "av-1797092723466",
+      "name": "Cute Genji",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-9.png"
+    },
+    {
+      "id": "av-1797092794718",
+      "name": "Cute Junkrat",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-10.png"
+    },
+    {
+      "id": "av-1797092813668",
+      "name": "Cute Mercy",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-11.png"
+    },
+    {
+      "id": "av-1797092830087",
+      "name": "Cute Reaper",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-12.png"
+    },
+    {
+      "id": "av-1797092844421",
+      "name": "Cute Reinhardt",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-13.png"
+    },
+    {
+      "id": "av-1797092859540",
+      "name": "Cute Roadhog",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-14.png"
+    },
+    {
+      "id": "av-1797092890984",
+      "name": "Cute Soldier 76",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-15.png"
+    },
+    {
+      "id": "av-1797092911776",
+      "name": "Cute Sombra",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-16.png"
+    },
+    {
+      "id": "av-1797092927103",
+      "name": "Cute Torbjörn",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/cute-torbj-rn-17.png"
+    },
+    {
+      "id": "av-1797093044821",
+      "name": "Cute Tracer",
+      "categoryId": "avcat-1797092670843",
+      "color": "common",
+      "price": 200,
+      "file": "avatars-shop/new-avatar-18.png"
     }
   ]
 }
