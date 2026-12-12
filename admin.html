@@ -7,117 +7,134 @@
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* ---------- design system ---------- */
   :root{
-    --bg:#0a0a0b;
-    --surface:#121213;
-    --surface-2:#18181a;
-    --line:#26262a;
-    --text:#f2f2f3;
-    --muted:#8f8f96;
-    --red:#e21f3d;
-    --gold:#f2b705;
-    --ok:#2ecc71;
-    --err:#ff4d4d;
+    --bg:#0b0b0d; --surface:#131316; --surface-2:#1a1a1e; --surface-3:#222227;
+    --line:#2a2a30; --line-soft:#1f1f24;
+    --text:#f2f2f4; --muted:#8e8e98;
+    --red:#e21f3d; --red-soft:rgba(226,31,61,.14);
+    --gold:#f2b705; --ok:#2ecc71; --err:#ff5c6c;
+    --r:10px; --sidebar:236px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Rajdhani',sans-serif;
-    min-height:100vh;
-    padding:32px 20px 100px;
-  }
-  h1{
-    font-family:'Orbitron',sans-serif;
-    font-size:26px;
-    color:var(--red);
-    text-align:center;
-    margin-bottom:4px;
-  }
-  .subhead{ text-align:center; color:var(--muted); font-size:13px; margin-bottom:28px; }
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; font-size:14px; min-height:100vh; -webkit-font-smoothing:antialiased; }
+  button,input,select,textarea{ font-family:inherit; }
+  .hidden{ display:none !important; }
 
-  .panel{
-    max-width:1000px;
-    margin:0 auto 22px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:20px;
+  .app{ display:flex; min-height:100vh; }
+  .sidebar{
+    width:var(--sidebar); flex:none; position:sticky; top:0; height:100vh; overflow-y:auto;
+    background:var(--surface); border-right:1px solid var(--line);
+    display:flex; flex-direction:column; padding:18px 12px; gap:4px; z-index:40;
   }
-  .panel h2{
-    font-family:'Orbitron',sans-serif;
-    font-size:14px;
-    letter-spacing:.05em;
-    text-transform:uppercase;
-    color:var(--muted);
-    margin-bottom:14px;
+  .brand{ display:flex; align-items:center; gap:10px; padding:4px 8px 16px; font-weight:800; font-size:16px; letter-spacing:-.01em; }
+  .brand img{ width:28px; height:28px; border-radius:8px; object-fit:cover; }
+  .brand small{ display:block; font-weight:500; font-size:11px; color:var(--muted); letter-spacing:0; }
+  .nav-group{ font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:14px 10px 6px; }
+  .tabs{ display:contents; }
+  .tabs button{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    background:none; border:none; color:var(--muted); padding:8px 10px; border-radius:8px;
+    font-size:13.5px; font-weight:500; cursor:pointer; position:relative;
+    transition:background .15s,color .15s;
   }
-  label{ display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
-  input[type=text], input[type=password], input[type=number], textarea{
-    width:100%;
-    background:var(--surface-2);
-    border:1px solid var(--line);
-    border-radius:8px;
-    color:var(--text);
-    padding:9px 11px;
-    font-family:'Rajdhani',sans-serif;
-    font-size:14px;
-    outline:none;
+  .tabs button svg{ width:16px; height:16px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .tabs button:hover{ background:var(--surface-2); color:var(--text); }
+  .tabs button.active{ background:var(--red-soft); color:#fff; }
+  .tabs button.active::before{ content:""; position:absolute; left:-12px; top:8px; bottom:8px; width:3px; border-radius:0 3px 3px 0; background:var(--red); }
+  .tabs button .cnt{ margin-left:auto; font-size:11px; font-weight:600; color:var(--muted); background:var(--surface-2); padding:1px 7px; border-radius:999px; }
+  .tabs button.active .cnt{ background:rgba(255,255,255,.1); color:#fff; }
+  .tabs button .cnt.alert{ background:var(--red); color:#fff; }
+  .side-foot{ margin-top:auto; padding-top:12px; border-top:1px solid var(--line-soft); }
+
+  .main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  .topbar{
+    position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:12px;
+    padding:12px 28px; background:rgba(11,11,13,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
   }
-  input:focus, textarea:focus{ border-color:var(--red); }
+  .topbar h1{ font-size:17px; font-weight:700; letter-spacing:-.01em; margin-right:auto; }
+  .menu-btn{ display:none; background:var(--surface-2); border:1px solid var(--line); color:var(--text); border-radius:8px; width:36px; height:36px; cursor:pointer; font-size:16px; }
+  .search{ width:240px; max-width:40vw; }
+  .content{ padding:24px 28px 110px; max-width:1180px; width:100%; margin:0 auto; }
+
+  .panel{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:20px; }
+  .panel h2{ font-size:15px; font-weight:700; letter-spacing:-.005em; margin-bottom:6px; }
+  .panel > p{ color:var(--muted); font-size:12.5px !important; line-height:1.55; max-width:78ch; }
+  .panel > p + p{ margin-top:-6px; }
+  label{ display:block; font-size:12px; font-weight:500; color:var(--muted); margin-bottom:5px; }
+  input[type=text], input[type=password], input[type=number], input[type=search], select, textarea{
+    width:100%; background:var(--surface-2); border:1px solid var(--line); border-radius:8px;
+    color:var(--text); padding:9px 11px; font-size:13.5px; outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  input::placeholder, textarea::placeholder{ color:#5d5d66; }
+  input:hover, select:hover, textarea:hover{ border-color:#3a3a42; }
+  input:focus, select:focus, textarea:focus{ border-color:var(--red); box-shadow:0 0 0 3px var(--red-soft); }
   .row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
   .row > div{ flex:1; min-width:180px; }
   .btn{
-    display:inline-flex; align-items:center; gap:6px;
-    background:var(--red);
-    color:#fff;
-    border:none;
-    border-radius:9px;
-    padding:10px 18px;
-    font-weight:700;
-    font-size:13px;
-    cursor:pointer;
-    text-transform:uppercase;
-    letter-spacing:.03em;
-    transition:filter .15s;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:var(--red); color:#fff; border:1px solid transparent; border-radius:8px;
+    padding:9px 16px; font-weight:600; font-size:13px; cursor:pointer;
+    transition:filter .15s, transform .1s, background .15s;
   }
-  .btn:hover{ filter:brightness(1.1); }
-  .btn.secondary{ background:var(--surface-2); border:1px solid var(--line); color:var(--text); }
-  .btn.danger{ background:#3a1116; border:1px solid rgba(226,31,61,0.4); color:#ff8b96; }
+  .btn:hover{ filter:brightness(1.12); }
+  .btn:active{ transform:translateY(1px); }
+  .btn:focus-visible, .tabs button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .btn.secondary{ background:var(--surface-2); border-color:var(--line); color:var(--text); }
+  .btn.secondary:hover{ background:var(--surface-3); filter:none; }
+  .btn.danger{ background:rgba(226,31,61,.1); border-color:rgba(226,31,61,.35); color:#ff8b96; }
+  .btn.danger:hover{ background:rgba(226,31,61,.2); filter:none; }
   .btn:disabled{ opacity:.4; cursor:not-allowed; }
-  .btn.small{ padding:6px 12px; font-size:11px; }
+  .btn.small{ padding:5px 11px; font-size:12px; }
 
   .status{ font-size:13px; margin-top:10px; min-height:18px; }
-  .status.ok{ color:var(--ok); }
-  .status.err{ color:var(--err); }
-  .status.busy{ color:var(--gold); }
+  .status.ok{ color:var(--ok); } .status.err{ color:var(--err); } .status.busy{ color:var(--gold); }
 
-  .tabs{ display:flex; gap:8px; max-width:1000px; margin:0 auto 18px; }
-  .tabs button{
-    flex:1;
-    background:var(--surface);
-    border:1px solid var(--line);
-    color:var(--muted);
-    padding:12px;
-    border-radius:10px;
-    font-family:'Orbitron',sans-serif;
-    font-size:13px;
-    letter-spacing:.04em;
-    text-transform:uppercase;
-    cursor:pointer;
+  /* overview */
+  .stats{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin:16px 0 4px; }
+  .stat{ background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px; text-align:left; color:var(--text); cursor:pointer; transition:border-color .15s, transform .15s; }
+  .stat:hover{ border-color:var(--red); transform:translateY(-1px); }
+  .stat b{ display:block; font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  .stat span{ font-size:12px; color:var(--muted); }
+  .stat.alert b{ color:var(--gold); }
+  .ov-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:20px; }
+  .quick{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .feed{ list-style:none; margin-top:10px; }
+  .feed li{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line-soft); font-size:13px; }
+  .feed li:last-child{ border:none; }
+  .feed time{ color:var(--muted); font-size:12px; white-space:nowrap; }
+  .empty{ color:var(--muted); font-size:13px; padding:18px 0; text-align:center; }
+
+  /* toasts */
+  #toasts{ position:fixed; right:18px; bottom:84px; display:flex; flex-direction:column; gap:8px; z-index:90; }
+  .toast{ background:var(--surface-3); border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:8px; padding:10px 14px; font-size:13px; max-width:340px; box-shadow:0 8px 24px rgba(0,0,0,.5); animation:tin .2s ease; }
+  .toast.err{ border-left-color:var(--err); }
+  @keyframes tin{ from{ opacity:0; transform:translateY(8px);} }
+
+  .auth-wrap{ max-width:560px; margin:6vh auto 0; }
+  .auth-wrap .panel{ padding:26px; }
+  @media (max-width:860px){
+    .sidebar{ position:fixed; left:0; transform:translateX(-100%); transition:transform .2s; box-shadow:0 0 40px rgba(0,0,0,.6); }
+    .sidebar.open{ transform:none; }
+    .menu-btn{ display:block; }
+    .topbar, .content{ padding-left:16px; padding-right:16px; }
+    .ov-grid{ grid-template-columns:1fr; }
+    .entry{ flex-wrap:wrap; }
   }
-  .tabs button.active{ background:var(--red); color:#fff; border-color:var(--red); }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
 
   .entries{ display:flex; flex-direction:column; gap:14px; }
   .entry{
     background:var(--surface-2);
     border:1px solid var(--line);
-    border-radius:12px;
+    border-radius:10px;
     padding:16px;
     display:flex;
     gap:16px;
+    transition:border-color .15s;
   }
   /* live game-card preview (mirrors the card on the site) */
   .gp-details{ margin-top:12px; border-top:1px dashed var(--line); padding-top:10px; }
@@ -190,7 +207,7 @@
   }
   .move-col button:hover{ border-color:var(--red); }
   .move-col button:disabled{ opacity:.3; cursor:not-allowed; }
-  .move-col .pos{ font-size:11px; color:var(--muted); font-family:'Orbitron',sans-serif; }
+  .move-col .pos{ font-size:11px; color:var(--muted); font-family:'Inter',sans-serif; }
   .entry .poster-preview{
     width:130px; aspect-ratio:16/9;
     background:#000;
@@ -225,9 +242,12 @@
 
   .hidden{ display:none !important; }
   .save-bar{
-    max-width:1000px; margin:18px auto 0;
-    display:flex; gap:10px; justify-content:flex-end;
+    position:fixed; left:var(--sidebar); right:0; bottom:0; z-index:35;
+    display:flex; gap:12px; align-items:center; justify-content:flex-end;
+    padding:12px 28px; background:rgba(19,19,22,.92); backdrop-filter:blur(10px); border-top:1px solid var(--line);
   }
+  .save-bar .status{ margin:0; }
+  @media (max-width:860px){ .save-bar{ left:0; padding:12px 16px; } }
 
   .modal-overlay{
     position:fixed; inset:0; z-index:60;
@@ -272,11 +292,36 @@
 </head>
 <body>
 
-<h1>Pirack Admin</h1>
-<p class="subhead">Edit your games &amp; apps directly — changes are committed straight to GitHub</p>
-
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="favicon.jpg" alt=""><div>Pirack<small>Admin</small></div></div>
+  <div class="tabs hidden" id="nav">
+    <button class="active" id="tabOverviewAdmin" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</button>
+    <div class="nav-group">Content</div>
+    <button id="tabGamesAdmin" data-tab="games"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Games<span class="cnt"><span id="gamesCount">0</span></span></button>
+    <button id="tabAppsAdmin" data-tab="apps"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Apps<span class="cnt"><span id="appsCount">0</span></span></button>
+    <button id="tabWallpapersAdmin" data-tab="wallpapers"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Wallpapers<span class="cnt"><span id="wpCount">0</span></span></button>
+    <button id="tabAnnAdmin" data-tab="announcement"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>Announcements</button>
+    <div class="nav-group">Item Shop</div>
+    <button id="tabBannersAdmin" data-tab="banners"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>Banners<span class="cnt"><span id="bnCount">0</span></span></button>
+    <button id="tabAvatarsAdmin" data-tab="avatars"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Avatars<span class="cnt"><span id="avCount">0</span></span></button>
+    <div class="nav-group">Community</div>
+    <button id="tabLeaderboardAdmin" data-tab="leaderboard"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>Leaderboard<span class="cnt"><span id="lbCount">0</span></span></button>
+    <button id="tabRequestsAdmin" data-tab="requests"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5l-3.5 7v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.5-7z"/></svg>Avatar Requests<span class="cnt"><span id="reqCount">0</span></span></button>
+  </div>
+  <div class="side-foot"><button class="btn secondary small" id="connToggle" style="width:100%">Connection settings</button></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <h1 id="pageTitle">Pirack Admin</h1>
+    <input type="search" class="search hidden" id="searchBox" placeholder="Filter this list…" aria-label="Filter entries">
+  </header>
+  <div class="content">
+<div class="auth-wrap" id="authWrap">
 <div class="panel" id="authPanel">
   <h2>Connect to GitHub</h2>
+  <p style="margin-bottom:16px;">Changes are committed straight to your repository. Your token is encrypted in this browser with your passphrase.</p>
   <div class="row">
     <div>
       <label>Repository owner</label>
@@ -308,20 +353,26 @@
   <button class="btn secondary" id="forgetBtn">Forget saved token</button>
   <div class="status" id="authStatus"></div>
 </div>
-
+</div>
 <div id="workArea" class="hidden">
-  <div class="tabs">
-    <button class="active" id="tabGamesAdmin" data-tab="games">Games (<span id="gamesCount">0</span>)</button>
-    <button id="tabAppsAdmin" data-tab="apps">Apps (<span id="appsCount">0</span>)</button>
-    <button id="tabLeaderboardAdmin" data-tab="leaderboard">Leaderboard (<span id="lbCount">0</span>)</button>
-    <button id="tabWallpapersAdmin" data-tab="wallpapers">Wallpapers (<span id="wpCount">0</span>)</button>
-    <button id="tabBannersAdmin" data-tab="banners">Banners (<span id="bnCount">0</span>)</button>
-    <button id="tabAvatarsAdmin" data-tab="avatars">Avatars (<span id="avCount">0</span>)</button>
-    <button id="tabAnnAdmin" data-tab="announcement">Announcement</button>
-    <button id="tabRequestsAdmin" data-tab="requests">Avatar Requests (<span id="reqCount">0</span>)</button>
+  <div class="panel" id="overviewPanel">
+    <h2>Overview</h2>
+    <p>What is on the site right now. Click a card to open that section.</p>
+    <div class="stats" id="ovStats"></div>
+    <div class="quick">
+      <button class="btn small" data-quick="game">+ Add game</button>
+      <button class="btn small secondary" data-quick="app">+ Add app</button>
+      <button class="btn small secondary" data-quick="ann">+ New announcement</button>
+      <button class="btn small secondary" data-quick="requests">Review avatar requests</button>
+    </div>
+    <div class="ov-grid" style="margin-top:22px;">
+      <div><h2 style="font-size:13px;">Recent activity</h2><ul class="feed" id="ovFeed"><li class="empty">Loading…</li></ul></div>
+      <div><h2 style="font-size:13px;">Needs attention</h2><ul class="feed" id="ovAttn"></ul></div>
+    </div>
   </div>
 
-  <div class="panel" id="gamesPanel">
+
+  <div class="panel hidden" id="gamesPanel">
     <h2>Games</h2>
     <div class="entries" id="gamesEntries"></div>
     <div style="margin-top:16px;">
@@ -399,6 +450,11 @@
   </div>
 </div>
 
+  </div>
+</main>
+</div>
+<div id="toasts"></div>
+
 <div class="modal-overlay" id="cropOverlay">
   <div class="crop-box">
     <div class="crop-head">
@@ -427,6 +483,14 @@ const saveStatus = $('saveStatus');
 function setStatus(el, msg, cls){
   el.textContent = msg;
   el.className = 'status' + (cls ? ' ' + cls : '');
+  if((cls === 'ok' || cls === 'err') && (el === saveStatus || el === authStatus)) toast(msg, cls);
+}
+function toast(msg, cls){
+  const t = document.createElement('div');
+  t.className = 'toast' + (cls === 'err' ? ' err' : '');
+  t.textContent = msg;
+  $('toasts').appendChild(t);
+  setTimeout(() => t.remove(), cls === 'err' ? 7000 : 3500);
 }
 
 // --- token vault: the token is never stored in plain text ---
@@ -677,6 +741,9 @@ $('connectBtn').addEventListener('click', async () => {
     avatarsSha = avFile ? avFile.sha : null;
     setStatus(authStatus, `Loaded ${games.length} games, ${apps.length} apps, ${leaderboard.length} leaderboard entries, ${wallpapers.length} wallpapers, ${banners.length} banners, ${avatars.length} avatars.`, 'ok');
     $('workArea').classList.remove('hidden');
+    $('nav').classList.remove('hidden');
+    $('authWrap').classList.add('hidden');
+    $('authWrap').style.margin = '0 auto 20px';
     renderGamesAdmin();
     renderAppsAdmin();
     renderLeaderboardAdmin();
@@ -685,6 +752,9 @@ $('connectBtn').addEventListener('click', async () => {
     renderAvatarsAdmin();
     renderAnnAdmin();
     loadBalances();
+    switchTab('overview');
+    loadActivity();
+    loadAvatarRequests().then(() => { if(!$('overviewPanel').classList.contains('hidden')) renderOverview(); });
   }catch(err){
     console.error(err);
     setStatus(authStatus, 'Error: ' + err.message, 'err');
@@ -692,32 +762,95 @@ $('connectBtn').addEventListener('click', async () => {
 });
 
 // --- tabs ---
-$('tabGamesAdmin').addEventListener('click', () => switchTab('games'));
-$('tabAppsAdmin').addEventListener('click', () => switchTab('apps'));
-$('tabLeaderboardAdmin').addEventListener('click', () => switchTab('leaderboard'));
-$('tabWallpapersAdmin').addEventListener('click', () => switchTab('wallpapers'));
-$('tabRequestsAdmin').addEventListener('click', () => { switchTab('requests'); loadAvatarRequests(); });
+const TABS = {
+  overview:['Overview','overviewPanel','tabOverviewAdmin'],
+  games:['Games','gamesPanel','tabGamesAdmin'],
+  apps:['Apps','appsPanel','tabAppsAdmin'],
+  leaderboard:['Leaderboard','leaderboardPanel','tabLeaderboardAdmin'],
+  wallpapers:['Wallpapers','wallpapersPanel','tabWallpapersAdmin'],
+  banners:['Banners','bannersPanel','tabBannersAdmin'],
+  avatars:['Avatars','avatarsPanel','tabAvatarsAdmin'],
+  announcement:['Announcements','annPanel','tabAnnAdmin'],
+  requests:['Avatar Requests','requestsPanel','tabRequestsAdmin'],
+};
 function switchTab(tab){
-  $('tabGamesAdmin').classList.toggle('active', tab==='games');
-  $('tabAppsAdmin').classList.toggle('active', tab==='apps');
-  $('tabLeaderboardAdmin').classList.toggle('active', tab==='leaderboard');
-  $('tabWallpapersAdmin').classList.toggle('active', tab==='wallpapers');
-  $('tabBannersAdmin').classList.toggle('active', tab==='banners');
-  $('tabAvatarsAdmin').classList.toggle('active', tab==='avatars');
-  $('tabRequestsAdmin').classList.toggle('active', tab==='requests');
-  $('gamesPanel').classList.toggle('hidden', tab!=='games');
-  $('appsPanel').classList.toggle('hidden', tab!=='apps');
-  $('leaderboardPanel').classList.toggle('hidden', tab!=='leaderboard');
-  $('wallpapersPanel').classList.toggle('hidden', tab!=='wallpapers');
-  $('bannersPanel').classList.toggle('hidden', tab!=='banners');
-  $('avatarsPanel').classList.toggle('hidden', tab!=='avatars');
-  $('requestsPanel').classList.toggle('hidden', tab!=='requests');
-  $('annPanel').classList.toggle('hidden', tab!=='announcement');
-  $('tabAnnAdmin').classList.toggle('active', tab==='announcement');
+  for(const [k,[title,panel,btn]] of Object.entries(TABS)){
+    $(panel).classList.toggle('hidden', k!==tab);
+    $(btn).classList.toggle('active', k===tab);
+  }
+  $('pageTitle').textContent = TABS[tab][0];
+  $('searchBox').classList.toggle('hidden', tab==='overview' || tab==='requests');
+  $('searchBox').value = '';
+  filterEntries('');
+  $('sidebar').classList.remove('open');
+  if(tab==='overview') renderOverview();
+  window.scrollTo(0,0);
 }
-$('tabAnnAdmin').addEventListener('click', () => switchTab('announcement'));
-$('tabBannersAdmin').addEventListener('click', () => switchTab('banners'));
-$('tabAvatarsAdmin').addEventListener('click', () => switchTab('avatars'));
+document.querySelectorAll('.tabs button[data-tab]').forEach(b => {
+  const t = b.dataset.tab;
+  if(t !== 'requests') b.addEventListener('click', () => switchTab(t));
+});
+$('tabRequestsAdmin').addEventListener('click', () => { switchTab('requests'); loadAvatarRequests(); });
+
+// filter entries in the visible panel
+function filterEntries(q){
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('.panel:not(.hidden) .entry').forEach(e => {
+    let hay = e.textContent;
+    e.querySelectorAll('input,textarea').forEach(i => { hay += ' ' + i.value; });
+    e.classList.toggle('hidden', !!q && !hay.toLowerCase().includes(q));
+  });
+}
+$('searchBox').addEventListener('input', e => filterEntries(e.target.value));
+$('menuBtn').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+$('connToggle').addEventListener('click', () => { $('authWrap').classList.toggle('hidden'); window.scrollTo(0,0); });
+
+// overview
+function ago(d){
+  const m = Math.max(1, Math.round((Date.now() - new Date(d)) / 60000));
+  if(m < 60) return m + ' min ago';
+  if(m < 1440) return Math.round(m/60) + ' h ago';
+  return Math.round(m/1440) + ' d ago';
+}
+function renderOverview(){
+  const stats = [
+    ['Games', games.length, 'games'], ['Apps', apps.length, 'apps'],
+    ['Players', leaderboard.length, 'leaderboard'], ['Wallpapers', wallpapers.length, 'wallpapers'],
+    ['Banners', banners.length, 'banners'], ['Avatars', avatars.length, 'avatars'],
+    ['Announcements', announcements.length, 'announcement'],
+  ];
+  const pend = parseInt($('reqCount').textContent) || 0;
+  stats.push(['Pending requests', pend, 'requests', pend > 0]);
+  $('ovStats').innerHTML = stats.map(([n,v,t,al]) =>
+    `<button class="stat${al?' alert':''}" data-go="${t}"><b>${v}</b><span>${n}</span></button>`).join('');
+  $('ovStats').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => $('tab' + {games:'GamesAdmin',apps:'AppsAdmin',leaderboard:'LeaderboardAdmin',wallpapers:'WallpapersAdmin',banners:'BannersAdmin',avatars:'AvatarsAdmin',announcement:'AnnAdmin',requests:'RequestsAdmin'}[b.dataset.go]).click()));
+  const attn = [];
+  const noPoster = games.filter(g => !g.poster).length;
+  if(noPoster) attn.push(`${noPoster} game${noPoster>1?'s':''} without a poster`);
+  const noLink = games.filter(g => !g.steam && !g.dl).length;
+  if(noLink) attn.push(`${noLink} game${noLink>1?'s':''} without a Steam or download link`);
+  if(pend) attn.push(`${pend} avatar request${pend>1?'s':''} waiting for review`);
+  $('ovAttn').innerHTML = attn.length ? attn.map(t => `<li>${escHtml(t)}</li>`).join('') : '<li class="empty">Nothing needs attention.</li>';
+}
+async function loadActivity(){
+  const {owner, repo, branch} = api();
+  try{
+    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=8`, {headers: ghHeaders()});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const list = await r.json();
+    $('ovFeed').innerHTML = list.map(c => `<li><span>${escHtml(c.commit.message.split('\n')[0])}</span><time>${ago(c.commit.author.date)}</time></li>`).join('') || '<li class="empty">No commits yet.</li>';
+  }catch(err){
+    $('ovFeed').innerHTML = '<li class="empty">Could not load activity (' + escHtml(err.message) + ').</li>';
+  }
+}
+document.querySelectorAll('[data-quick]').forEach(b => b.addEventListener('click', () => {
+  const q = b.dataset.quick;
+  if(q === 'game'){ switchTab('games'); $('addGameBtn').click(); }
+  else if(q === 'app'){ switchTab('apps'); $('addAppBtn').click(); }
+  else if(q === 'ann'){ switchTab('announcement'); $('addAnnBtn').click(); }
+  else $('tabRequestsAdmin').click();
+}));
+
 
 // --- announcements ---
 function annNormalize(data){

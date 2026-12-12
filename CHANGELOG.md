@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [5.2.0] - 2026-12-12
+
+### Added
+- Admin panel: new sidebar navigation grouped into Content, Item Shop and Community, with counts and a pending-requests badge.
+- Admin panel: Overview page with real counts, quick actions, recent commits from GitHub and a "needs attention" list.
+- Admin panel: filter box on every list, toast notifications, and a fixed save bar.
+
+### Changed
+- Admin panel: complete visual redesign (new design system, Inter font, responsive drawer menu on small screens). All data files, GitHub API calls, uploads, crop tool and token vault are unchanged.
+- Connection form now hides after a successful load; reopen it with "Connection settings".
+
 ## [5.1.0] - 2026-12-12
 
 ### Security
