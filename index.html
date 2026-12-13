@@ -1141,7 +1141,11 @@
     </div>
   </div>
 
-  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="gd-overlay" id="gdOverlay" hidden>
+  <div class="gd" id="gd" role="dialog" aria-modal="true" aria-labelledby="gdTitle"></div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
   <div class="drawer" id="drawer">
     <div class="drawer-head">
       <span>Wallpaper</span>
@@ -1160,40 +1164,31 @@
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="site-header-in">
-      <a class="brand" href="#" id="brandHome" aria-label="Pirack home"><img src="favicon.jpg" alt=""><span>Pirack</span></a>
-      <nav class="main-nav" id="mainNav" aria-label="Main">
-        <button type="button" data-nav="games" class="active" aria-current="page">Games</button>
-        <button type="button" data-nav="apps">Apps</button>
-        <button type="button" data-nav="leaderboard">Leaderboard</button>
-        <button type="button" data-nav="shop">Item Shop</button>
-      </nav>
+  <header class="rail">
+    <a class="brand" href="#" id="brandHome" aria-label="Pirack home"><img src="favicon.jpg" alt=""><span>Pirack</span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <button type="button" data-nav="games" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10.5" r=".8"/><circle cx="17.5" cy="12.5" r=".8"/><path d="M7 6h10a4 4 0 0 1 4 4v3a4 4 0 0 1-7 2.6L13 14h-2l-1 1.6A4 4 0 0 1 3 13v-3a4 4 0 0 1 4-4z"/></svg><span>Games</span></button>
+      <button type="button" data-nav="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Apps</span></button>
+      <button type="button" data-nav="leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Leaderboard</span></button>
+      <button type="button" data-nav="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0"/></svg><span>Item Shop</span></button>
+    </nav>
+    <div class="rail-foot">
+      <div class="sub file-password">
+        <span>File password</span>
+        <button id="copyPassword" class="copy-btn" aria-label="Copy file password" title="Copy password"><strong>www.pirategames.ir</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      </div>
       <div class="header-actions">
-        <button id="bellBtn" class="bell-btn" aria-label="Announcements">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-          <span class="bell-dot" id="bellDot"></span>
-        </button>
-        <button id="profileBtn" class="profile-btn" aria-label="Account">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-        </button>
-        <button id="menuBtn" class="menu-btn" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-        </button>
+        <button id="bellBtn" class="bell-btn" aria-label="Announcements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bell-dot" id="bellDot"></span></button>
+        <button id="profileBtn" class="profile-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></button>
+        <button id="menuBtn" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
       </div>
     </div>
   </header>
-  <div class="pw-line">
-    <div class="sub file-password">
-      <span>File Password: <strong>www.pirategames.ir</strong></span>
-      <button id="copyPassword" class="copy-btn" aria-label="Copy password" title="Copy">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      </button>
-    </div>
-  </div>
 
   <main class="page" id="main" tabindex="-1">
     <section class="hero-row" id="homeHero" aria-label="Featured"></section>
+
+    <div id="shelves" class="shelves"></div>
 
     <div class="view-title" id="viewTitle"><h2>Apps</h2><span id="viewTitleCount"></span></div>
 
@@ -1216,7 +1211,7 @@
       <div class="chips" id="chips"></div>
     </div>
 
-    <div class="count" id="count"></div>
+    <div class="lib-head"><h2 class="lib-title" id="libTitle">Library</h2><div class="count" id="count"></div></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty">No match. Clear the search or pick another genre.</div>
     <div class="lb-wrap hidden" id="lbWrap"></div>
@@ -1249,7 +1244,7 @@
   <footer>Built for the crew. Keep it between us.</footer>
 </div>
 
-<div class="version-tag">v6.0.0</div>
+<div class="version-tag">v6.1.0</div>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-box">
@@ -1341,13 +1336,13 @@ function render(list){
   const sorted = sortSel.value === 'default' ? [...list].sort((a,b) => (isPinned(b)?1:0) - (isPinned(a)?1:0)) : list;
   grid.innerHTML = sorted.map((g, i) => `
     <div class="card">
-      <div class="poster-wrap">
+      <div class="poster-wrap" data-game="${g.slug}">
         ${posterHTML(g, i)}
         ${isPinned(g) ? (() => { const t = gameTags(g); return `<div class="badge-stack">${t.isNew ? '<div class="badge new">New</div>' : ''}${t.updated ? '<div class="badge updated">Updated</div>' : ''}${t.released ? '<div class="badge released">Released</div>' : ''}</div>`; })() : ''}
         ${g.comingSoon ? '<div class="badge soon">Coming Soon</div>' : g.free ? '<div class="badge free">Free</div>' : ''}
       </div>
       <div class="info">
-        <div class="title">${g.name}</div>
+        <h3 class="title"><button type="button" class="title-link" data-game="${g.slug}">${g.name}</button></h3>
         <div class="tags">${g.genres.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
         <div class="meta">
           <span>${ICON.players}${g.players}</span>
@@ -1508,6 +1503,136 @@ const ICON = {
   players:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg>',
   disk:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>'
 };
+
+/* ---------- discovery shelves ---------- */
+const SHELF_DEFS = [
+  { id:'fresh', title:'Fresh on board', note:'New, updated and just released', pick:g => !g.comingSoon && isPinned(g) },
+  { id:'coop', title:'Play together', note:'Co-op and party games for the crew', pick:g => !g.comingSoon && g.genres.some(t => /co-?op|party/i.test(t)) },
+  { id:'quick', title:'Quick installs', note:'Under 10 GB', pick:g => !g.comingSoon && sizeGB(g) > 0 && sizeGB(g) < 10 },
+  { id:'free', title:'Free to grab', note:'No purchase needed', pick:g => g.free && !g.comingSoon },
+  { id:'soon', title:'Coming soon', note:'On the way', pick:g => g.comingSoon }
+];
+function artHTML(g, i){
+  return `<div class="sh-art">${posterHTML(g, i)}${g.comingSoon ? '<span class="badge soon">Coming soon</span>' : g.free ? '<span class="badge free">Free</span>' : (() => { const t = gameTags(g); return t.isNew ? '<span class="badge new">New</span>' : t.updated ? '<span class="badge updated">Updated</span>' : t.released ? '<span class="badge released">Released</span>' : ''; })()}</div>`;
+}
+function shelfCardHTML(g, i){
+  return `<li class="sh-item"><button type="button" class="sh-card" data-game="${g.slug}">${artHTML(g, i)}<span class="sh-name">${h(g.name)}</span><span class="sh-sub">${h(g.players || '')}${g.size ? ' · ' + h(g.size) : ''}</span></button></li>`;
+}
+function renderShelves(){
+  const el = document.getElementById('shelves');
+  el.innerHTML = SHELF_DEFS.map(def => {
+    const list = games.filter(def.pick).slice(0, 14);
+    if(list.length < 2) return '';
+    return `<section class="shelf" aria-labelledby="sh-${def.id}">
+      <header class="shelf-head"><div><h2 id="sh-${def.id}">${def.title}</h2><p>${def.note}</p></div>
+        <div class="shelf-nav"><button type="button" data-shelf="-1" aria-label="Scroll ${def.title} left">‹</button><button type="button" data-shelf="1" aria-label="Scroll ${def.title} right">›</button></div></header>
+      <ul class="shelf-row">${list.map((g, i) => shelfCardHTML(g, i + 20)).join('')}</ul></section>`;
+  }).join('') + '<div id="crewMount"></div>';
+  renderCrew();
+}
+document.getElementById('shelves').addEventListener('click', e => {
+  const b = e.target.closest('[data-shelf]');
+  if(!b) return;
+  const row = b.closest('.shelf').querySelector('.shelf-row');
+  row.scrollBy({ left: Number(b.dataset.shelf) * row.clientWidth * .85, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+let _crewTop = null, _crewColors = null;
+function renderCrew(top, colors){
+  if(top){ _crewTop = top; _crewColors = colors; }
+  const mount = document.getElementById('crewMount');
+  if(!mount || !_crewTop) return;
+  mount.innerHTML = `<section class="crew" aria-labelledby="crewT">
+    <div class="crew-board"><header><h2 id="crewT">Crew standings</h2><button type="button" data-act="lb">Full leaderboard</button></header>
+      <ol>${_crewTop.length ? _crewTop.map((pl, i) => `<li><span class="crew-rank" style="--c:${_crewColors[i]}">${i + 1}</span><span class="crew-name">${h(pl.player)}</span><span class="crew-score">${pl.score || 0}</span></li>`).join('') : '<li class="crew-empty">No scores yet</li>'}</ol></div>
+    <button type="button" class="crew-shop" data-act="shop"><small>Item Shop</small><b>Titles, banners &amp; avatars</b><span>Spend your Prize on your look</span></button>
+  </section>`;
+}
+
+/* ---------- game detail ---------- */
+const gdOverlay = document.getElementById('gdOverlay');
+const gdEl = document.getElementById('gd');
+let gdReturnFocus = null;
+function relatedGames(g){
+  const mine = new Set(g.genres);
+  return games.filter(o => o !== g && !o.comingSoon)
+    .map(o => ({ o, n: o.genres.filter(t => mine.has(t)).length }))
+    .filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 8).map(x => x.o);
+}
+function openGame(sl, fromPop){
+  const g = games.find(x => x.slug === sl);
+  if(!g) return;
+  gdReturnFocus = document.activeElement;
+  const t = gameTags(g);
+  const poster = g.poster || (g.appid ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg` : '');
+  const parts = getDlParts(g);
+  const dlHref = g.dl || parts[0] || '';
+  const badges = [t.isNew && '<span class="badge new">New</span>', t.updated && '<span class="badge updated">Updated</span>', t.released && '<span class="badge released">Released</span>', g.free && '<span class="badge free">Free</span>', g.comingSoon && '<span class="badge soon">Coming soon</span>'].filter(Boolean).join('');
+  const rel = relatedGames(g);
+  gdEl.innerHTML = `
+    <button type="button" class="gd-close" id="gdClose" aria-label="Close">×</button>
+    <div class="gd-top">
+      ${poster ? `<img class="gd-bg" src="${h(poster)}" alt="" aria-hidden="true">` : ''}
+      <div class="gd-shade"></div>
+      <div class="gd-head">
+        ${badges ? `<div class="gd-badges">${badges}</div>` : ''}
+        <h2 id="gdTitle">${h(g.name)}</h2>
+        <p class="gd-genres">${g.genres.map(h).join(' · ')}</p>
+      </div>
+    </div>
+    <div class="gd-main">
+      <div class="gd-col">
+        <div class="gd-actions">
+          ${g.comingSoon ? '<span class="gd-btn disabled">Coming soon</span>' : (dlHref ? `<a class="gd-btn primary" href="${h(dlHref)}" target="_blank" rel="noopener">${g.free ? 'Free download' : 'Download'}</a>` : '')}
+          <button type="button" class="gd-btn" onclick="openTrailer('${g.slug}')">Watch trailer</button>
+          ${g.steam ? `<a class="gd-btn" href="${h(g.steam)}" target="_blank" rel="noopener">${h(g.storeLabel || 'Steam page')}</a>` : ''}
+        </div>
+        ${g.summary ? `<p class="gd-about">${h(g.summary)}</p>` : ''}
+        ${parts.length > 1 && !g.comingSoon ? `<details class="gd-parts"><summary>Download in parts <span>${parts.length}</span></summary><ol>${parts.map((u, i) => `<li><a href="${h(u)}" target="_blank" rel="noopener">Part ${i + 1}</a></li>`).join('')}</ol></details>` : ''}
+      </div>
+      <dl class="gd-facts">
+        <div><dt>Players</dt><dd>${h(g.players || '—')}</dd></div>
+        <div><dt>Size</dt><dd>${h(g.size || '—')}</dd></div>
+        <div><dt>Platform</dt><dd>PC</dd></div>
+        <div><dt>Status</dt><dd>${g.comingSoon ? 'Coming soon' : g.free ? 'Free' : 'Available'}</dd></div>
+      </dl>
+    </div>
+    ${rel.length ? `<section class="gd-rel"><h3>More like this</h3><ul class="shelf-row">${rel.map((r, i) => shelfCardHTML(r, i + 20)).join('')}</ul></section>` : ''}`;
+  gdOverlay.hidden = false;
+  requestAnimationFrame(() => gdOverlay.classList.add('open'));
+  document.body.classList.add('gd-open');
+  document.getElementById('gdClose').focus();
+  if(!fromPop) history.pushState({ gd: sl }, '', '#game=' + sl);
+}
+function closeGame(fromPop){
+  if(gdOverlay.hidden) return;
+  gdOverlay.classList.remove('open');
+  document.body.classList.remove('gd-open');
+  setTimeout(() => { gdOverlay.hidden = true; gdEl.innerHTML = ''; }, 220);
+  if(!fromPop && location.hash.startsWith('#game=')) history.back();
+  if(gdReturnFocus && gdReturnFocus.focus) gdReturnFocus.focus();
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-game]');
+  if(o){ e.preventDefault(); if(!gdOverlay.hidden){ openGame(o.dataset.game, false); gdEl.scrollTop = 0; } else openGame(o.dataset.game); return; }
+  if(e.target === gdOverlay || e.target.closest('#gdClose')) closeGame();
+});
+document.addEventListener('keydown', e => {
+  if(gdOverlay.hidden) return;
+  if(e.key === 'Escape' && !document.querySelector('.trailer-overlay.open, .modal-overlay.open')){ closeGame(); return; }
+  if(e.key === 'Tab'){
+    const f = [...gdEl.querySelectorAll('a[href],button,summary')].filter(x => x.offsetParent);
+    if(!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener('popstate', () => {
+  const m = location.hash.match(/^#game=(.+)$/);
+  if(m) openGame(m[1], true); else closeGame(true);
+});
+function openGameFromHash(){ const m = location.hash.match(/^#game=(.+)$/); if(m) openGame(m[1], true); }
+
 function sizeGB(g){ const m = String(g.size||'').match(/([\d.]+)\s*(TB|GB|MB)/i); if(!m) return 0; const n = parseFloat(m[1]); const u = m[2].toUpperCase(); return u==='TB' ? n*1024 : u==='MB' ? n/1024 : n; }
 const sortSel = document.getElementById('sortSel');
 function sortGames(list){
@@ -1540,6 +1665,10 @@ function applyFilter(){
     ));
     homeHeroEl.classList.toggle('off', !!q);
     if(!homeHeroEl.firstChild) renderHome();
+    const discover = !q && activeChip === 'all';
+    document.body.classList.toggle('discover', discover);
+    if(discover) renderShelves();
+    document.getElementById('libTitle').textContent = discover ? 'All games' : (q ? 'Results' : 'Filtered');
     render(filtered);
   } else if(currentView === 'apps') {
     const filtered = apps.filter(a => appChipMatch(a) && a.name.toLowerCase().includes(q));
@@ -1817,6 +1946,7 @@ function animateViewEnter(dir){
 }
 
 function switchView(view){
+  document.body.classList.remove('discover');
   const prevKey = shopMode ? 'shop' : currentView;
   currentView = view;
   shopMode = false;
@@ -2020,7 +2150,7 @@ function heroSlideHTML(g, i, n){
       <div class="hero-shade"></div>
       <div class="hero-in">
         ${badges ? `<div class="hero-badges">${badges}</div>` : ''}
-        <h2>${h(g.name)}</h2>
+        <h2><button type="button" class="hero-title-btn" data-game="${g.slug}">${h(g.name)}</button></h2>
         <div class="hero-meta">${(g.genres || []).map(h).join(' · ')}${g.players ? ` · ${h(g.players)}` : ''}${g.size ? ` · ${h(g.size)}` : ''}</div>
         <div class="hero-actions">
           ${g.comingSoon ? '<span class="hbtn disabled">Coming soon</span>' : (dlHref ? `<a class="hbtn primary" href="${h(dlHref)}" target="_blank" rel="noopener">${g.free ? 'Free download' : 'Download'}</a>` : '')}
@@ -2069,15 +2199,10 @@ function renderHome(){
       <div class="hero-track" id="heroTrack">${list.map((g, i) => heroSlideHTML(g, i, heroCount)).join('')}</div>
       ${controls}
     </div>
-    <aside class="hero-aside">
-      <div class="top3-card">
-        <div class="top3-head"><h3>Top 3</h3><button type="button" data-act="lb">Full leaderboard</button></div>
-        <ul class="top3-list">${top.length ? top.map((pl, i) => `<li><span class="top3-rank" style="background:${rankColors[i]}">${i+1}</span><span class="top3-name">${h(pl.player)}</span><span class="top3-score">Score ${pl.score || 0}</span></li>`).join('') : '<li><span class="top3-name">No scores yet</span></li>'}</ul>
-      </div>
-      <button type="button" class="shop-promo" data-act="shop"><small>ITEM SHOP</small><b>Titles, banners &amp; avatars</b><span>Spend your Prize on your look.</span></button>
-    </aside>`;
+    `;
   goHero(0);
   startHero();
+  renderCrew(top, rankColors);
 }
 // carousel controls, pause on hover/focus, swipe on touch screens
 homeHeroEl.addEventListener('click', e => {
@@ -2099,7 +2224,7 @@ homeHeroEl.addEventListener('touchend', e => {
   heroTouchX = null;
   if(Math.abs(dx) > 45){ goHero(heroIdx + (dx < 0 ? 1 : -1)); startHero(); }
 }, { passive:true });
-homeHeroEl.addEventListener('click', e => {
+document.addEventListener('click', e => {
   const act = e.target.closest('[data-act]');
   if(!act) return;
   if(act.dataset.act === 'shop') enterShopMode();
@@ -2486,9 +2611,10 @@ async function loadData(){
   }
   games.forEach(g => g.slug = slug(g.name));
   apps.forEach(a => a.slug = slug(a.name));
-  render(games);
   renderChips();
   renderHome();
+  applyFilter();
+  openGameFromHash();
   initWallpapers();
   initAuth();
 }

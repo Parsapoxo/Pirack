@@ -19,6 +19,21 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [6.1.0] - 2026-12-13
+
+### Added
+- New app shell: fixed left navigation rail on desktop, icon rail on tablets, top bar plus bottom tab bar on phones.
+- Games home is now a discovery page: cinematic hero, then shelves (Fresh on board, Play together, Quick installs, Free to grab, Coming soon), a crew standings strip, and the full library. Shelves hide while searching or filtering.
+- Game detail view (click any title or poster): large artwork, primary Download action, trailer and store links, facts, parts list, and "More like this". Deep link with `#game=slug`, Esc to close, focus kept inside.
+- Optional `summary` field on games is shown in the detail view when present.
+
+### Changed
+- Hero is a full-width feature with large type; Top 3 and the Item Shop promo moved to the crew strip.
+- File password moved into the rail.
+
+### Removed
+- Top header bar and the hero side column.
+
 ## [6.0.0] - 2026-12-13
 
 ### Added
