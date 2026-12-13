@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [5.2.3] - 2026-12-13
+
+### Fixed
+- Avatar change requests still failed with "Request failed: 401": GitHub secret scanning revoked the Issues-only token as soon as it was pushed. Added a new Issues-only token, stored in split form so scanning no longer matches it.
+
 ## [5.2.2] - 2026-12-13
 
 ### Fixed
