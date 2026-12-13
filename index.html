@@ -10,8 +10,8 @@
 <link rel="modulepreload" href="https://esm.sh/@supabase/supabase-js@2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --bg:#0a0a0b;
@@ -1120,8 +1120,10 @@
   body[data-view="apps"] #count{ display:none; }
   .card .app-cat{ font-size:12.5px; color:var(--muted); margin-top:-4px; }
 </style>
+<link rel="stylesheet" href="assets/css/pirack.css">
 </head>
 <body data-view="games">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <canvas id="bg"></canvas>
 <div class="gridlines"></div>
@@ -1160,7 +1162,7 @@
 
   <header class="site-header">
     <div class="site-header-in">
-      <a class="brand" href="#" id="brandHome" aria-label="Pirack home"><img src="favicon.jpg" alt=""><span>PIRACK</span></a>
+      <a class="brand" href="#" id="brandHome" aria-label="Pirack home"><img src="favicon.jpg" alt=""><span>Pirack</span></a>
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <button type="button" data-nav="games" class="active" aria-current="page">Games</button>
         <button type="button" data-nav="apps">Apps</button>
@@ -1190,7 +1192,7 @@
     </div>
   </div>
 
-  <main class="page">
+  <main class="page" id="main" tabindex="-1">
     <section class="hero-row" id="homeHero" aria-label="Featured"></section>
 
     <div class="view-title" id="viewTitle"><h2>Apps</h2><span id="viewTitleCount"></span></div>
@@ -1200,12 +1202,23 @@
         <input id="search" type="text" placeholder="Search a game, genre...">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </div>
+      <label class="sr-only" for="sortSel">Sort games</label>
+      <select class="sort-select" id="sortSel">
+        <option value="default">Featured first</option>
+        <option value="az">Name A–Z</option>
+        <option value="size-desc">Size: largest</option>
+        <option value="size-asc">Size: smallest</option>
+      </select>
+      <div class="density" role="group" aria-label="Layout">
+        <button type="button" id="densCozy" aria-pressed="true" aria-label="Cozy layout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button>
+        <button type="button" id="densCompact" aria-pressed="false" aria-label="Compact list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+      </div>
       <div class="chips" id="chips"></div>
     </div>
 
     <div class="count" id="count"></div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty">Nothing found 👀</div>
+    <div class="empty" id="empty">No match. Clear the search or pick another genre.</div>
     <div class="lb-wrap hidden" id="lbWrap"></div>
 
     <section class="shop-view hidden" id="shopView" aria-label="Item Shop">
@@ -1233,10 +1246,10 @@
     </div>
   </div>
 
-  <footer>Built for our crew · Keep it between us 🎮</footer>
+  <footer>Built for the crew. Keep it between us.</footer>
 </div>
 
-<div class="version-tag">v5.2.3</div>
+<div class="version-tag">v6.0.0</div>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-box">
@@ -1325,7 +1338,7 @@ function gameTags(g){
 function isPinned(g){ const t = gameTags(g); return t.isNew || t.updated || t.released; }
 
 function render(list){
-  const sorted = [...list].sort((a,b) => (isPinned(b)?1:0) - (isPinned(a)?1:0));
+  const sorted = sortSel.value === 'default' ? [...list].sort((a,b) => (isPinned(b)?1:0) - (isPinned(a)?1:0)) : list;
   grid.innerHTML = sorted.map((g, i) => `
     <div class="card">
       <div class="poster-wrap">
@@ -1337,8 +1350,8 @@ function render(list){
         <div class="title">${g.name}</div>
         <div class="tags">${g.genres.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
         <div class="meta">
-          <span>👥 ${g.players}</span>
-          <span>💾 ${g.size}</span>
+          <span>${ICON.players}${g.players}</span>
+          <span>${ICON.disk}${g.size}</span>
         </div>
         <div class="actions">
           ${g.steam ? `<a class="btn steam" href="${g.steam}" target="_blank" rel="noopener">${g.storeLabel || 'Steam'}</a>` : ''}
@@ -1491,15 +1504,40 @@ const DB = (() => {
   return api;
 })();
 
+const ICON = {
+  players:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg>',
+  disk:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>'
+};
+function sizeGB(g){ const m = String(g.size||'').match(/([\d.]+)\s*(TB|GB|MB)/i); if(!m) return 0; const n = parseFloat(m[1]); const u = m[2].toUpperCase(); return u==='TB' ? n*1024 : u==='MB' ? n/1024 : n; }
+const sortSel = document.getElementById('sortSel');
+function sortGames(list){
+  const v = sortSel.value;
+  if(v === 'az') return [...list].sort((a,b) => a.name.localeCompare(b.name));
+  if(v === 'size-desc') return [...list].sort((a,b) => sizeGB(b) - sizeGB(a));
+  if(v === 'size-asc') return [...list].sort((a,b) => sizeGB(a) - sizeGB(b));
+  return list;
+}
+sortSel.addEventListener('change', () => applyFilter());
+function setDensity(mode){
+  const compact = mode === 'compact';
+  document.getElementById('grid').classList.toggle('compact', compact);
+  document.getElementById('densCozy').setAttribute('aria-pressed', String(!compact));
+  document.getElementById('densCompact').setAttribute('aria-pressed', String(compact));
+  try{ localStorage.setItem('pirack_density', mode); }catch(e){}
+}
+document.getElementById('densCozy').addEventListener('click', () => setDensity('cozy'));
+document.getElementById('densCompact').addEventListener('click', () => setDensity('compact'));
+try{ setDensity(localStorage.getItem('pirack_density') === 'compact' ? 'compact' : 'cozy'); }catch(e){}
+
 function applyFilter(){
   const q = document.getElementById('search').value.trim().toLowerCase();
   if(currentView === 'games'){
-    const filtered = games.filter(g =>
+    const filtered = sortGames(games.filter(g =>
       chipMatch(g) && (
         g.name.toLowerCase().includes(q) ||
         g.genres.some(t=>t.toLowerCase().includes(q))
       )
-    );
+    ));
     homeHeroEl.classList.toggle('off', !!q);
     if(!homeHeroEl.firstChild) renderHome();
     render(filtered);
@@ -1983,7 +2021,7 @@ function heroSlideHTML(g, i, n){
       <div class="hero-in">
         ${badges ? `<div class="hero-badges">${badges}</div>` : ''}
         <h2>${h(g.name)}</h2>
-        <div class="hero-meta">${(g.genres || []).map(h).join(' · ')}${g.players ? ` · 👥 ${h(g.players)}` : ''}${g.size ? ` · 💾 ${h(g.size)}` : ''}</div>
+        <div class="hero-meta">${(g.genres || []).map(h).join(' · ')}${g.players ? ` · ${h(g.players)}` : ''}${g.size ? ` · ${h(g.size)}` : ''}</div>
         <div class="hero-actions">
           ${g.comingSoon ? '<span class="hbtn disabled">Coming soon</span>' : (dlHref ? `<a class="hbtn primary" href="${h(dlHref)}" target="_blank" rel="noopener">${g.free ? 'Free download' : 'Download'}</a>` : '')}
           <button type="button" class="hbtn" onclick="openTrailer('${g.slug}')">▶ Trailer</button>

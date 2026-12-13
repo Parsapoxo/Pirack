@@ -19,6 +19,21 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [6.0.0] - 2026-12-13
+
+### Added
+- New design system "Harbour ink" in `assets/css/pirack.css` (tokens for colour, type, spacing, radii; loaded after the legacy styles).
+- Games: sort menu (Featured first, Name A-Z, Size) and a cozy/compact layout toggle, remembered in the browser.
+- Skip-to-content link and visible keyboard focus ring.
+
+### Changed
+- Header, hero, Top 3, toolbar, game cards, badges, modals and profile surfaces restyled; display font Bricolage Grotesque added next to Inter.
+- Game cards: poster first, genres as a plain line (no purple pills), icons instead of emoji, one primary action.
+- Background embers are dimmed; grid lines removed.
+
+### Removed
+- Emoji in card metadata and empty state.
+
 ## [5.2.3] - 2026-12-13
 
 ### Fixed
