@@ -825,6 +825,28 @@
       "https://dl2.pirategames.ir/dl2/Online/Sackboy.B10884090/Sackboy.B10884090.PirateGames.ir.part14.rar"
     ],
     "isNew": true,
-    "newAt": 1796650779907
+    "newAt": 1796650779907,
+    "featured": true
+  },
+  {
+    "name": "Unrailed 2 Back on Track",
+    "poster": null,
+    "steam": "https://store.steampowered.com/app/2211170/",
+    "dl": "https://www.pirategames.ir/online/unrailed-2-back-on-track-online/",
+    "genres": [
+      "Action",
+      "Casual",
+      "Strategy",
+      "Co-op"
+    ],
+    "players": "1-4 Online & Local Multiplayer",
+    "size": "1.1 GB",
+    "appid": 2211170,
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/Unrailed.2.Back.on.Track.Build.07132026/Unrailed.2.Back.on.Track.Build.07132026.PirateGames.ir.rar"
+    ],
+    "isNew": true,
+    "newAt": 1797270267655,
+    "featured": true
   }
 ]
