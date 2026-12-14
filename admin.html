@@ -7,16 +7,17 @@
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
   /* ---------- design system ---------- */
   :root{
-    --bg:#0b0b0d; --surface:#131316; --surface-2:#1a1a1e; --surface-3:#222227;
-    --line:#2a2a30; --line-soft:#1f1f24;
-    --text:#f2f2f4; --muted:#8e8e98;
-    --red:#e21f3d; --red-soft:rgba(226,31,61,.14);
-    --gold:#f2b705; --ok:#2ecc71; --err:#ff5c6c;
+    --bg:#0b1215; --surface:#111a1e; --surface-2:#172328; --surface-3:#1e2d33;
+    --line:#22323a; --line-soft:#182329;
+    --text:#ece7da; --muted:#8d9ca1;
+    --red:#d2452f; --red-soft:rgba(210,69,47,.16);
+    --gold:#d6ab52; --ok:#3fb277; --err:#ef6a5a;
     --r:10px; --sidebar:236px;
+    --font-display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
@@ -292,6 +293,15 @@
   .crop-controls label{ margin:0; }
   .crop-controls input[type=range]{ flex:1; }
   .crop-actions{ display:flex; gap:10px; padding:14px 16px; border-top:1px solid var(--line); justify-content:flex-end; }
+
+  /* ---- v6 refinements: shared language with the public site ---- */
+  h1,h2,.brand div,.panel h2{ font-family:var(--font-display); letter-spacing:-.02em; }
+  .tabs button.active{ box-shadow:inset 3px 0 0 var(--gold); }
+  :where(a,button,input,select,textarea,summary):focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  input:focus,select:focus,textarea:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(214,171,82,.18); outline:none; }
+  textarea{ width:100%; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:10px 12px; resize:vertical; }
+  .topbar{ position:sticky; top:0; z-index:30; background:linear-gradient(var(--bg) 78%, transparent); }
+  @media (prefers-reduced-motion:reduce){ *{ transition-duration:.01ms !important; animation-duration:.01ms !important; } }
 </style>
 </head>
 <body>
@@ -989,6 +999,7 @@ function renderGamesAdmin(){
         <div class="fields-row">
           <div><label>Steam App ID (for trailer/CDN, optional)</label><input type="text" value="${g.appid ?? ''}" oninput="games[${i}].appid=this.value?parseInt(this.value):null"></div>
           <div><label>Store label (optional, e.g. Epic Games)</label><input type="text" value="${esc(g.storeLabel||'')}" oninput="games[${i}].storeLabel=this.value||undefined"></div>
+          <div style="grid-column:1/-1;"><label>Summary (optional, shown on the game page)</label><textarea rows="3" maxlength="600" oninput="games[${i}].summary=this.value||undefined">${esc(g.summary||'')}</textarea></div>
         </div>
         <div class="fields-row">
           <div style="flex:1 1 100%;"><label>Trailer URL (Aparat / YouTube / Vimeo page link or direct .mp4; blank = use trailers/${esc(g.slug||'slug')}.mp4)</label><input type="text" value="${esc(g.trailer||'')}" oninput="games[${i}].trailer=this.value.trim()||undefined" placeholder="https://www.aparat.com/v/xxxxx"></div>

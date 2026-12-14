@@ -1244,7 +1244,7 @@
   <footer>Built for the crew. Keep it between us.</footer>
 </div>
 
-<div class="version-tag">v6.1.0</div>
+<div class="version-tag">v6.2.0</div>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-box">
@@ -1732,7 +1732,7 @@ async function renderLeaderboard(){
             <div class="lbr-name" title="${h(p.player)}">${h(p.player)}${me ? '<span class="lbr-you">YOU</span>' : ''}</div>
             ${playerTitleHTML(p)}
           </div>
-          <span class="lbr-score">🏆 ${p.score || 0}</span>
+          <span class="lbr-score">${p.score || 0}</span>
         </div>
       </div>`;
   }
@@ -1749,11 +1749,25 @@ async function renderLeaderboard(){
     meHTML = `<div class="lbr-me"><div><span class="lbr-me-label">YOUR RANK</span><b>#${meIdx + 1} <small>· Score ${mine.score || 0}</small></b></div><span>${hint}</span></div>`;
   }
 
+  function podiumHTML(p, i){
+    const rank = i + 1, banner = getPlayerBanner(p), me = i === meIdx;
+    return `
+      <article class="pod pod-${rank}${me ? ' me' : ''}" aria-label="Rank ${rank}">
+        <div class="pod-banner">${banner ? bannerMediaHTML(banner.file, banner.name, true) : ''}<div class="pod-shade"></div></div>
+        <span class="pod-rank">${rank}</span>
+        <div class="pod-avatar">${avatarHTML(p)}</div>
+        <div class="pod-name" title="${h(p.player)}">${h(p.player)}${me ? '<span class="lbr-you">YOU</span>' : ''}</div>
+        ${playerTitleHTML(p)}
+        <div class="pod-score"><b>${p.score || 0}</b><span>score</span></div>
+      </article>`;
+  }
+  const podOrder = [1, 0, 2].filter(i => sorted[i]);
   lbWrap.innerHTML = `
     <div class="lbr-wrap">
       <div class="lbr-title"><h2>Leaderboard</h2><span>${sorted.length} player${sorted.length === 1 ? '' : 's'}</span></div>
       ${meHTML}
-      <div class="lbr-list">${sorted.map((p, i) => rowHTML(p, i)).join('')}</div>
+      <div class="podium" data-count="${Math.min(3, sorted.length)}">${podOrder.map(i => podiumHTML(sorted[i], i)).join('')}</div>
+      ${sorted.length > 3 ? `<div class="lbr-list">${sorted.slice(3).map((p, i) => rowHTML(p, i + 3)).join('')}</div>` : ''}
     </div>`;
   observeBannerMedia(lbWrap);
 

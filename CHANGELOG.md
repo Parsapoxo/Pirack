@@ -19,6 +19,19 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - `gif2video.py`: a command-line tool (Python + ffmpeg) that converts GIF banners to `.mp4` or
   `.webm`, keeping the original GIFs. Typically cuts file size by 80% or more.
 
+## [6.2.0] - 2026-12-13
+
+### Added
+- Leaderboard podium: top 3 as tall cards (banner, large avatar, score) with the rest in a ledger list.
+- Admin: optional "Summary" field per game (shown in the game detail view).
+
+### Changed
+- Admin uses the same palette, display font and focus styles as the public site; sticky top bar.
+- Hero and shelves no longer leak into Apps, Leaderboard and Item Shop.
+
+### Removed
+- Trophy emoji in leaderboard rows.
+
 ## [6.1.0] - 2026-12-13
 
 ### Added
