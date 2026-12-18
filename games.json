@@ -848,5 +848,25 @@
     "isNew": true,
     "newAt": 1797270267655,
     "featured": true
+  },
+  {
+    "name": "SONIC PICO PARK",
+    "poster": "posters/sonic-pico-park.jpg",
+    "steam": "https://store.steampowered.com/app/4304060/",
+    "dl": "https://www.pirategames.ir/online/sonic-pico-park-online/",
+    "genres": [
+      "Puzzle",
+      "Platformer",
+      "Co-op"
+    ],
+    "players": "2–8 Online & Local Co-op",
+    "size": "235 MB",
+    "appid": null,
+    "featured": true,
+    "isNew": true,
+    "newAt": 1797619003888,
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/SONIC.PICO.PARK.v1.0.2/SONIC.PICO.PARK.v1.0.2.PirateGames.ir.rar"
+    ]
   }
 ]
