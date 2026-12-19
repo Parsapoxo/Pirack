@@ -868,5 +868,25 @@
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/SONIC.PICO.PARK.v1.0.2/SONIC.PICO.PARK.v1.0.2.PirateGames.ir.rar"
     ]
+  },
+  {
+    "name": "Rayman Legends ",
+    "poster": "posters/rayman-legends.jpg",
+    "steam": "https://store.steampowered.com/app/242550/",
+    "dl": "https://www.pirategames.ir/online/rayman-legends/",
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Action"
+    ],
+    "players": "1–4 Online & Local Co-op",
+    "size": "3.9 GB",
+    "appid": 242550,
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/Rayman.Legends.v1.3.140380/Rayman.Legends.v1.3.140380.PirateGames.ir.rar"
+    ],
+    "isNew": true,
+    "newAt": 1797696951789,
+    "featured": true
   }
 ]
