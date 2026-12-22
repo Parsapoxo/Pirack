@@ -282,7 +282,8 @@
       "https://dl2.pirategames.ir/dl2/Online/Overcooked.All.You.Can.Eat.v1277/Overcooked.All.You.Can.Eat.v1277.PirateGames.ir.part1.rar",
       "https://dl2.pirategames.ir/dl2/Online/Overcooked.All.You.Can.Eat.v1277/Overcooked.All.You.Can.Eat.v1277.PirateGames.ir.part2.rar",
       "https://dl2.pirategames.ir/dl2/Online/Overcooked.All.You.Can.Eat.v1277/Overcooked.All.You.Can.Eat.v1277.PirateGames.ir.part3.rar"
-    ]
+    ],
+    "trailer": "https://video.fastly.steamstatic.com/store_trailers/256827121/movie480_vp9.webm?t=1616524153#t=2"
   },
   {
     "name": "The Forest",
@@ -300,7 +301,8 @@
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/The%20Forest%20v1.12/The%20Forest%20v1.12.part1.rar",
       "https://dl2.pirategames.ir/dl2/Online/The%20Forest%20v1.12/The%20Forest%20v1.12.part2.rar"
-    ]
+    ],
+    "trailer": "https://cdn.akamai.steamstatic.com/steam/apps/256715589/movie480.webm?t=1525039057#t=2"
   },
   {
     "name": "Sons of the Forest",
@@ -320,7 +322,8 @@
       "https://dl2.pirategames.ir/dl2/Online/Sons.Of.The.Forest.Build.03102025/Sons.Of.The.Forest.Build.03102025.PirateGames.ir.part2.rar",
       "https://dl2.pirategames.ir/dl2/Online/Sons.Of.The.Forest.Build.03102025/Sons.Of.The.Forest.Build.03102025.PirateGames.ir.part3.rar",
       "https://dl2.pirategames.ir/dl2/Online/Sons.Of.The.Forest.Build.03102025/Sons.Of.The.Forest.Build.03102025.PirateGames.ir.part4.rar"
-    ]
+    ],
+    "trailer": "https://cdn.akamai.steamstatic.com/steam/apps/256932123/movie480_vp9.webm?t=1677175226#t=2"
   },
   {
     "name": "Liar's Bar",
@@ -339,7 +342,8 @@
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/Liars.Bar.v0.98/Liars.Bar.v0.98.PirateGames.ir.part1.rar",
       "https://dl2.pirategames.ir/dl2/Online/Liars.Bar.v0.98/Liars.Bar.v0.98.PirateGames.ir.part2.rar"
-    ]
+    ],
+    "trailer": "https://video.fastly.steamstatic.com/store_trailers/257054157/movie480_vp9.webm?t=1726652021#t=2"
   },
   {
     "name": "Big Walk",
@@ -358,7 +362,8 @@
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/Big.Walk.v1.5.1.2608271531/Big.Walk.v1.5.1.2608271531.PirateGames.ir.part1.rar",
       "https://dl2.pirategames.ir/dl2/Online/Big.Walk.v1.5.1.2608271531/Big.Walk.v1.5.1.2608271531.PirateGames.ir.part2.rar"
-    ]
+    ],
+    "trailer": "https://dl2.pirategames.ir/dl2/Trailers/Big.Walk.mp4#t=2"
   },
   {
     "name": "Gang Beasts",
@@ -377,7 +382,8 @@
     "dl2": "https://dl2.pirategames.ir/dl2/Online/Gang.Beasts.v1.28.1687.0/Gang.Beasts.v1.28.1687.0.PirateGames.ir.rar",
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/Gang.Beasts.v1.28.1687.0/Gang.Beasts.v1.28.1687.0.PirateGames.ir.rar"
-    ]
+    ],
+    "trailer": "https://cdn.akamai.steamstatic.com/steam/apps/256864963/movie480_vp9.webm?t=1639479515#t=2"
   },
   {
     "name": "Make Way",
@@ -396,7 +402,8 @@
     "dl2": "https://dl2.pirategames.ir/dl2/Online/Make.Way.Build.04.08.2025/Make.Way.Build.04.08.2025.PirateGames.ir.rar",
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/Make.Way.Build.04.08.2025/Make.Way.Build.04.08.2025.PirateGames.ir.rar"
-    ]
+    ],
+    "trailer": "https://cdn.cloudflare.steamstatic.com/steam/apps/256955589/movie480_vp9.webm?t=1687961200#t=2"
   },
   {
     "name": "Human: Fall Flat",
@@ -415,7 +422,8 @@
     "dl2": "https://dl2.pirategames.ir/dl2/Online/Human.Fall.Flat.v1096141/Human.Fall.Flat.v1096141.PirateGames.ir.rar",
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/Human.Fall.Flat.v1096141/Human.Fall.Flat.v1096141.PirateGames.ir.rar"
-    ]
+    ],
+    "trailer": "https://cdn.cloudflare.steamstatic.com/steam/apps/256931672/movie480_vp9.webm?t=1677078105#t=2"
   },
   {
     "name": "PICO PARK",
@@ -431,7 +439,8 @@
     "size": "130 MB",
     "appid": 1509960,
     "isNew": false,
-    "dl2": "https://dl2.pirategames.ir/dl2/Online/PICO.PARK.Build.09.28.2021/PICO.PARK.Build.09.28.2021.PirateGames.ir.rar"
+    "dl2": "https://dl2.pirategames.ir/dl2/Online/PICO.PARK.Build.09.28.2021/PICO.PARK.Build.09.28.2021.PirateGames.ir.rar",
+    "trailer": "https://cdn.cloudflare.steamstatic.com/steam/apps/256829932/movie480_vp9.webm?t=1618749324#t=2"
   },
   {
     "name": "PICO PARK 2",
@@ -447,7 +456,8 @@
     "size": "140 MB",
     "appid": 2644470,
     "isNew": false,
-    "dl2": "https://dl2.pirategames.ir/dl2/Online/PICO.PARK.2.Build.09.30.2024/PICO.PARK.2.Build.09.30.2024.PirateGames.ir.rar"
+    "dl2": "https://dl2.pirategames.ir/dl2/Online/PICO.PARK.2.Build.09.30.2024/PICO.PARK.2.Build.09.30.2024.PirateGames.ir.rar",
+    "trailer": "https://video.akamai.steamstatic.com/store_trailers/257030041/movie480_vp9.webm?t=1724771026#t=2"
   },
   {
     "name": "Rubber Bandits",
@@ -463,7 +473,8 @@
     "size": "946 MB",
     "appid": 1206610,
     "isNew": false,
-    "dl2": "https://dl2.pirategames.ir/dl2/Online/Rubber.Bandits.v107.0.22603.0/Rubber.Bandits.v107.0.22603.0.PirateGames.ir.rar"
+    "dl2": "https://dl2.pirategames.ir/dl2/Online/Rubber.Bandits.v107.0.22603.0/Rubber.Bandits.v107.0.22603.0.PirateGames.ir.rar",
+    "trailer": "https://cdn.akamai.steamstatic.com/steam/apps/256837290/movie480_vp9.webm?t=1655971886#t=2"
   },
   {
     "name": "Dumb Ways to Build",
@@ -826,7 +837,8 @@
     ],
     "isNew": true,
     "newAt": 1796650779907,
-    "featured": true
+    "featured": true,
+    "trailer": "https://dl2.pirategames.ir/dl2/Trailers/Sackboy.A.Big.Adventure.mp4#t=2"
   },
   {
     "name": "Unrailed 2 Back on Track",
@@ -847,7 +859,8 @@
     ],
     "isNew": true,
     "newAt": 1797270267655,
-    "featured": true
+    "featured": true,
+    "trailer": "https://video.fastly.steamstatic.com/store_trailers/257070784/movie480_vp9.webm?t=1730980955#t=2"
   },
   {
     "name": "SONIC PICO PARK",
@@ -867,7 +880,8 @@
     "newAt": 1797619003888,
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/SONIC.PICO.PARK.v1.0.2/SONIC.PICO.PARK.v1.0.2.PirateGames.ir.rar"
-    ]
+    ],
+    "trailer": "https://dl2.pirategames.ir/dl2/Trailers/SONIC.PICO.PARK.mp4#t=2"
   },
   {
     "name": "Rayman Legends ",
@@ -887,6 +901,7 @@
     ],
     "isNew": true,
     "newAt": 1797696951789,
-    "featured": true
+    "featured": true,
+    "trailer": "https://cdn.akamai.steamstatic.com/steam/apps/2029252/movie480.webm?t=1447358742#t=2"
   }
 ]
