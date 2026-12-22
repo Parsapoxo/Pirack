@@ -741,7 +741,6 @@
     "comingSoon": false,
     "released": true,
     "releasedAt": 1794336613908,
-    "featured": true,
     "dl2Parts": [
       "https://dl2.pirategames.ir/dl2/Online/Borderlands.4.Build.22102026/Borderlands.4.Build.22102026.PirateGames.ir.part01.rar",
       "https://dl2.pirategames.ir/dl2/Online/Borderlands.4.Build.22102026/Borderlands.4.Build.22102026.PirateGames.ir.part02.rar",
@@ -893,7 +892,7 @@
       "Adventure",
       "Action"
     ],
-    "players": "1–4 Online & Local Co-op",
+    "players": "1–4 Local Co-op",
     "size": "3.9 GB",
     "appid": 242550,
     "dl2Parts": [
@@ -903,5 +902,68 @@
     "newAt": 1797696951789,
     "featured": true,
     "trailer": "https://cdn.akamai.steamstatic.com/steam/apps/2029252/movie480.webm?t=1447358742#t=2"
+  },
+  {
+    "name": "Quickdrive",
+    "poster": "posters/quickdrive.jpg",
+    "steam": "https://store.steampowered.com/app/5643690/",
+    "dl": "https://www.pirategames.ir/online/quickdrive-online/",
+    "genres": [
+      "Racing",
+      "Arcade",
+      "Party"
+    ],
+    "players": "1–12 Online & 1–4 Local",
+    "size": "342 MB",
+    "appid": 5643690,
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/Quickdrive.Build.27438935/Quickdrive.Build.27438935.PirateGames.ir.rar"
+    ],
+    "trailer": "https://dl2.pirategames.ir/dl2/Trailers/Quickdrive.mp4#t=2",
+    "isNew": true,
+    "newAt": 1797959571006,
+    "featured": true
+  },
+  {
+    "name": "Standard Procedures",
+    "poster": "posters/standard-procedures.jpg",
+    "steam": "https://store.steampowered.com/app/3585490/",
+    "dl": "https://www.pirategames.ir/online/standard-procedures-online/",
+    "genres": [
+      "Action",
+      "FPS",
+      "Physics"
+    ],
+    "players": "4v4 Online PvP",
+    "size": "174 MB",
+    "appid": 3585490,
+    "trailer": "https://dl2.pirategames.ir/dl2/Trailers/Standard.Procedures.mp4#t=2",
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/Standard.Procedures.Build.27523123/Standard.Procedures.Build.27523123.PirateGames.ir.rar"
+    ],
+    "featured": true,
+    "isNew": true,
+    "newAt": 1797959708134
+  },
+  {
+    "name": "Fart Together",
+    "poster": "posters/fart-together.jpg",
+    "steam": "https://store.steampowered.com/app/5117550/",
+    "dl": "https://www.pirategames.ir/online/fart-together-online/",
+    "genres": [
+      "Party",
+      "Physics",
+      "Co-op"
+    ],
+    "players": "2–4 Online & Local Co-op",
+    "size": "116 MB",
+    "appid": null,
+    "dl2Parts": [
+      "https://dl2.pirategames.ir/dl2/Online/Fart.Together.Build.27527385/Fart.Together.Build.27527385.PirateGames.ir.rar"
+    ],
+    "trailer": "https://www.pirategames.ir/online/fart-together-online/##t=2",
+    "featured": true,
+    "isNew": true,
+    "newAt": 1797959787265
   }
 ]
